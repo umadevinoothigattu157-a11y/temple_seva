@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TempleSeva - Connect Temples & Donors</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo" id="home-btn">
+                    <i class="fas fa-place-of-worship"></i>
+                    <span>TempleSeva</span>
+                </a>
+                <div class="nav-links">
+                    <a href="#" data-page="home" class="active"><i class="fas fa-home"></i> Home</a>
+                    <a href="#" data-page="temples" id="temples-link"><i class="fas fa-list"></i> Temples</a>
+                    <a href="#" data-page="transactions" id="transactions-link"><i class="fas fa-history"></i> Transactions</a>
+                    <a href="#" data-page="dashboard" id="dashboard-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                </div>
+                <div class="auth-buttons" id="auth-buttons">
+                    <button class="btn btn-secondary" id="login-btn"><i class="fas fa-sign-in-alt"></i> Login</button>
+                    <button class="btn btn-primary" id="signup-btn"><i class="fas fa-user-plus"></i> Sign Up</button>
+                </div>
+                <div class="user-info" id="user-info" style="display: none;">
+                    <div class="profile-header" style="margin: 0; gap: 0.5rem;">
+                        <div class="profile-avatar" id="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="profile-info" style="text-align: left;">
+                            <div id="username-display" style="font-weight: 600;"></div>
+                            <div id="user-role" style="font-size: 0.8rem; color: #666;"></div>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <h1>Support Your Local Temples</h1>
+                <p>Connect with temples in need and make a difference through your generous donations</p>
+                <button class="btn btn-accent pulse" id="explore-temples-btn">
+                    <i class="fas fa-hands-helping"></i> Support a Temple Now
+                </button>
+            </div>
+            
+            <!-- Welcome Message (Shown when logged in) -->
+            <div id="welcome-message" style="display: none;">
+                <!-- Content will be dynamically inserted -->
+            </div>
+
+            <!-- Recent Transactions (Shown when logged in) -->
+            <div id="recent-transactions" style="display: none;">
+                <!-- Content will be dynamically inserted -->
+            </div>
+
+            <!-- For Non-logged in users -->
+            <div id="guest-content">
+                <div class="features">
+                    <div class="feature-card">
+                        <i class="fas fa-temple"></i>
+                        <h3>Temples Register</h3>
+                        <p>Temples create profiles with their funding needs and descriptions</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-search"></i>
+                        <h3>Donors Discover</h3>
+                        <p>Donors browse temples and find causes they want to support</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-donate"></i>
+                        <h3>Make a Difference</h3>
+                        <p>Donors contribute directly to temples and track their impact</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="page-title"><i class="fas fa-info-circle"></i> How It Works</h2>
+                    <div class="form-row">
+                        <div class="card" style="text-align: center;">
+                            <div class="step-number">1</div>
+                            <h3>Sign Up</h3>
+                            <p>Create an account as a Temple Member or Donor</p>
+                        </div>
+                        <div class="card" style="text-align: center;">
+                            <div class="step-number">2</div>
+                            <h3>Explore</h3>
+                            <p>Browse temples and their funding needs</p>
+                        </div>
+                        <div class="card" style="text-align: center;">
+                            <div class="step-number">3</div>
+                            <h3>Donate</h3>
+                            <p>Support temples with secure donations</p>
+                        </div>
+                        <div class="card" style="text-align: center;">
+                            <div class="step-number">4</div>
+                            <h3>Track</h3>
+                            <p>Monitor your donations and temple progress</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="page-title"><i class="fas fa-star"></i> Featured Temples</h2>
+                    <div id="featured-temples" class="temples-grid">
+                        <!-- Featured temples will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Temples Page -->
+        <section id="temples" class="page">
+            <h1 class="page-title"><i class="fas fa-temple"></i> Temples Needing Support</h1>
+            
+            <div class="search-filter">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-temples" placeholder="Search temples...">
+                </div>
+                <select class="filter-select" id="filter-location">
+                    <option value="">All Locations</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="Delhi">Delhi</option>
+                    <option value="Bangalore">Bangalore</option>
+                    <option value="Chennai">Chennai</option>
+                    <option value="Kolkata">Kolkata</option>
+                </select>
+                <select class="filter-select" id="filter-sort">
+                    <option value="needed">Most Needed</option>
+                    <option value="recent">Recently Added</option>
+                    <option value="name">Name (A-Z)</option>
+                </select>
+            </div>
+            
+            <div id="temples-list" class="temples-grid">
+                <!-- Temple cards will be dynamically inserted here -->
+            </div>
+            <div id="temple-member-actions" style="display: none; margin-top: 2rem;">
+                <button class="btn btn-primary" id="add-temple-btn"><i class="fas fa-plus"></i> Add Temple</button>
+            </div>
+        </section>
+
+        <!-- Transactions Page -->
+        <section id="transactions" class="page">
+            <h1 class="page-title"><i class="fas fa-history"></i> Transaction History</h1>
+            <div id="transactions-content">
+                <!-- Transactions will be dynamically inserted here -->
+            </div>
+        </section>
+
+        <!-- Dashboard Page -->
+        <section id="dashboard" class="page">
+            <h1 class="page-title"><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+            <div id="dashboard-content">
+                <!-- Dashboard content will be dynamically inserted here -->
+            </div>
+        </section>
+
+        <!-- Login Modal -->
+        <div id="login-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title"><i class="fas fa-sign-in-alt"></i> Login</h2>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-username">Username</label>
+                        <input type="text" id="login-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <p>Don't have an account? <a href="#" id="switch-to-signup" style="color: var(--primary);">Sign up here</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Signup Modal -->
+        <div id="signup-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title"><i class="fas fa-user-plus"></i> Sign Up</h2>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <form id="signup-form">
+                    <div class="form-group">
+                        <label for="signup-role">I am a:</label>
+                        <select id="signup-role" required>
+                            <option value="">Select Role</option>
+                            <option value="donor">Donor</option>
+                            <option value="temple_member">Temple Member</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-username">Username</label>
+                        <input type="text" id="signup-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" required>
+                    </div>
+                    <div class="form-group" id="temple-name-group" style="display: none;">
+                        <label for="temple-name">Temple Name</label>
+                        <input type="text" id="temple-name">
+                    </div>
+                    <div class="form-group" id="temple-description-group" style="display: none;">
+                        <label for="temple-description">Temple Description</label>
+                        <textarea id="temple-description" placeholder="Describe your temple, its history, and mission..."></textarea>
+                    </div>
+                    <div class="form-group" id="temple-location-group" style="display: none;">
+                        <label for="temple-location">Temple Location</label>
+                        <input type="text" id="temple-location" placeholder="City, State">
+                    </div>
+                    <div class="form-group" id="fund-needed-group" style="display: none;">
+                        <label for="fund-needed">Initial Funding Need (₹)</label>
+                        <input type="number" id="fund-needed" min="0" placeholder="50000">
+                    </div>
+                    <div class="form-group" id="temple-images-group" style="display: none;">
+                        <label for="temple-images">Temple Images (URLs, one per line)</label>
+                        <textarea id="temple-images" placeholder="https://example.com/temple1.jpg&#10;https://example.com/temple2.jpg"></textarea>
+                    </div>
+                    <div class="form-group" id="display-name-group" style="display: none;">
+                        <label for="display-name">Display Name (Optional)</label>
+                        <input type="text" id="display-name" placeholder="How you want to be known to temples">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-user-plus"></i> Sign Up
+                    </button>
+                </form>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <p>Already have an account? <a href="#" id="switch-to-login" style="color: var(--primary);">Login here</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Donate Modal -->
+        <div id="donate-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title"><i class="fas fa-donate"></i> Make a Donation</h2>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <form id="donate-form">
+                    <input type="hidden" id="donate-temple-id">
+                    <div class="form-group">
+                        <label for="donate-temple-name">Temple</label>
+                        <input type="text" id="donate-temple-name" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="donate-amount">Amount (₹)</label>
+                        <input type="number" id="donate-amount" min="1" required placeholder="Enter amount">
+                    </div>
+                    <div class="form-group">
+                        <label for="donate-message">Message (Optional)</label>
+                        <textarea id="donate-message" placeholder="Add a message to the temple..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Method</label>
+                        <div class="payment-methods">
+                            <div class="payment-method active" data-method="card">
+                                <i class="fas fa-credit-card"></i>
+                                <div>Card</div>
+                            </div>
+                            <div class="payment-method" data-method="upi">
+                                <i class="fas fa-mobile-alt"></i>
+                                <div>UPI</div>
+                            </div>
+                            <div class="payment-method" data-method="netbanking">
+                                <i class="fas fa-university"></i>
+                                <div>Net Banking</div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="payment-method" value="card" required>
+                    </div>
+                    <button type="submit" class="btn btn-accent" style="width: 100%;">
+                        <i class="fas fa-donate"></i> Donate Now
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Add/Edit Temple Modal -->
+        <div id="temple-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="temple-modal-title"><i class="fas fa-temple"></i> Add Temple</h2>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <form id="temple-form">
+                    <input type="hidden" id="temple-id">
+                    <div class="form-group">
+                        <label for="temple-modal-name">Temple Name</label>
+                        <input type="text" id="temple-modal-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="temple-modal-description">Description</label>
+                        <textarea id="temple-modal-description" required placeholder="Describe your temple..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="temple-modal-location">Location</label>
+                        <input type="text" id="temple-modal-location" required placeholder="City, State">
+                    </div>
+                    <div class="form-group">
+                        <label for="temple-modal-fund-needed">Funding Needed (₹)</label>
+                        <input type="number" id="temple-modal-fund-needed" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="temple-modal-images">Images (URLs, one per line)</label>
+                        <textarea id="temple-modal-images" placeholder="Add image URLs to showcase your temple&#10;Example:&#10;https://example.com/temple1.jpg&#10;https://example.com/temple2.jpg"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-save"></i> Save Temple
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast"></div>
+
+        <!-- Floating Action Button -->
+        <div class="fab" id="fab" style="display: none;">
+            <i class="fas fa-plus"></i>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
